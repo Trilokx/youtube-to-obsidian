@@ -1,0 +1,4 @@
+interface:
+  display_name: "YouTube to Obsidian"
+  short_description: "Turn public YouTube videos into validated Obsidian source notes."
+  default_prompt: "Capture this YouTube video as a validated Obsidian source note."
