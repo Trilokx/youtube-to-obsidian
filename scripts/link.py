@@ -204,7 +204,7 @@ def metadata(url):
 def clean_caption_text(value):
     value = html.unescape(str(value or "")).replace("\n", " ")
     value = re.sub(r"\s+", " ", value).strip()
-    if re.fullmatch(r"\[(?:music|muziek|applause|applaus|silence)\]", value, re.IGNORECASE):
+    if re.fullmatch(r"\[(?:music|applause|silence)\]", value, re.IGNORECASE):
         return ""
     return value
 
@@ -515,7 +515,7 @@ def validate(raw_path):
         "Hermes: add",
         "Hermes: synthesize",
         "## Transcript excerpt",
-        "_(geen transcript",
+        "_(no transcript",
         "TODO",
         PREPARED_ONLY_MARKER,
     )

@@ -33,7 +33,7 @@ domain: knowledge-management
 area: research
 project: example-project
 topics: [note-taking, summarization, obsidian]
-tags: [youtube, dutch-notes]
+tags: [youtube, source-notes]
 people: []
 agents: []
 links: ["[[concept--flat-vault]]"]
@@ -55,24 +55,24 @@ processed: true
 
 ## Executive Summary
 
-In deze voorbeeldvideo wordt uitgelegd hoe je een losse bron omzet in een duurzame notitie. De spreker benadrukt dat je eerst de bestaande aantekeningen controleert en pas daarna nieuwe inhoud toevoegt. Het belangrijkste argument is dat één goed geschreven samenvatting meer waarde heeft dan meerdere ruwe fragmenten die later moeilijk terug te vinden zijn. De video gebruikt een concrete werkwijze met vier stappen en een voorbeeld van een gesprek van twintig minuten.
+This example video explains how to turn a loose source into a durable note. The speaker emphasizes that you first check your existing notes and only then add new material. The main argument is that one well-written summary is worth more than several raw excerpts that become hard to find later. The video follows a concrete four-step method and uses a twenty-minute conversation as an example.
 
 ## Key Insights
 
-De eerste stap is altijd zoeken naar een bestaande notitie over hetzelfde onderwerp. Als die er is, werk je die bij in plaats van een tweede kopie aan te maken. Daarna lees je de volledige bron door en markeer je de tijdstippen van uitspraken, regels en getallen die later controleerbaar moeten zijn. De spreker noemt een drempel van ongeveer vijf concrete voorbeelden per bron. Tot slot schrijf je een tweede versie die kritisch kijkt naar dekking, feitelijke onderbouwing, specificiteit en natuurlijk taalgebruik.
+The first step is always to search for an existing note about the same topic. If one exists, update it instead of creating a second copy. Then read the entire source and mark the timestamps of statements, rules, and numbers that must be verifiable later. The speaker suggests a threshold of about five concrete examples per source. Finally, write a second version that critically reviews coverage, factual support, specificity, and natural language.
 
 ## Practical Applications
 
-Gebruik de werkwijze voor iedere inhoudelijke video die je wilt bewaren. Bewaar de notitie direct in de hoofdmap van je kluis en gebruik uitsluitend bestandsnamen als wikilinks, zodat de notitie verplaatsbaar blijft. Voeg een duidelijke bronvermelding, publicatiedatum en duur toe. Wanneer een transcript ontbreekt, noteer je die beperking expliciet in de sectie over beperkingen en verlaag je het vertrouwen. Wanneer bronmateriaal onduidelijk is, scheid je de bewering van de video van je eigen interpretatie.
+Use this method for every substantive video you want to keep. Store the note directly in the root of your vault and use filenames only as wikilinks so the note stays portable. Add a clear source reference, publication date, and duration. When a transcript is missing, state that limitation explicitly in the Limitations section and lower confidence. When the source material is unclear, separate the video's claims from your own interpretation.
 
 ## Limitations
 
-Het voorbeeld is fictief en dient alleen om de structuur van een geldige notitie te tonen. De automatische ondertiteling kan naam- en taalfouten bevatten en de schermbeelden zijn niet gecontroleerd. De validator controleert uitsluitend de structuur en niet de inhoudelijke juistheid.
+This example is fictional and exists only to show the structure of a valid note. Automatic captions can contain errors in names and wording, and the visuals were not checked. The validator checks structure only, not factual accuracy.
 
 ## Sources
 
-- [Voorbeeldvideo](https://www.youtube.com/watch?v=ubzhh4kMCLo), Example Channel, duur 20:07, opgehaald op 15 januari 2026.
-- Verwante notitie: [[concept--flat-vault]].
+- [Example video](https://www.youtube.com/watch?v=ubzhh4kMCLo), Example Channel, duration 20:07, retrieved on 15 January 2026.
+- Related note: [[concept--flat-vault]].
 """
 
 
