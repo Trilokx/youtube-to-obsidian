@@ -1,0 +1,80 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+html,body{width:960px;height:540px;overflow:hidden;background:#0a0e1f;font-family:-apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;color:#dcdfe8}
+body{background:radial-gradient(600px 400px at 100% 0%,rgba(139,92,246,.28),transparent 60%),radial-gradient(500px 360px at 0% 100%,rgba(255,59,59,.16),transparent 60%),#0a0e1f}
+.steps{position:absolute;left:40px;right:40px;top:22px;display:flex;gap:10px}
+.st{flex:1;padding:10px 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);font-size:17px;font-weight:600;color:#7d8399;display:flex;gap:10px;align-items:center}
+.st b{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.1);font-size:14px;display:flex;align-items:center;justify-content:center}
+.st.on{color:#fff;border-color:#a06bff;background:rgba(139,92,246,.18)}.st.on b{background:linear-gradient(135deg,#ff4d4d,#8b5cf6)}
+.st.done{color:#9fe8c4;border-color:rgba(34,197,139,.5)}.st.done b{background:#22c58b;color:#06251a}
+.win{position:absolute;left:40px;right:40px;top:88px;bottom:30px;border-radius:14px;background:#0d1117;border:1.5px solid rgba(255,255,255,.14);box-shadow:0 20px 50px rgba(0,0,0,.5);overflow:hidden}
+.tb{height:34px;background:#1a1f2b;display:flex;align-items:center;padding:0 14px;gap:7px;color:#8b93a7;font-size:13px;border-bottom:1px solid #2a3040}
+.tb i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.tb i:nth-child(2){background:#febc2e}.tb i:nth-child(3){background:#28c840}
+.tb span{margin-left:14px}
+pre{font:15.5px/1.5 "SF Mono",Menlo,monospace;padding:16px 22px;white-space:pre;color:#d6dae6}
+.p{color:#7ee0a8}.c{color:#fff;font-weight:600}.k{color:#c4a3ff}.s{color:#ffb4a8}.n{color:#7cc4ff}.t{color:#7ee0a8}.d{color:#6f7a93}
+.note{background:#1e1e1e;position:absolute;inset:34px 0 0 0;padding:20px 40px}
+.note h1{font-size:26px;color:#fff;margin-bottom:10px}
+.note h2{font-size:19px;color:#c4a3ff;margin:12px 0 4px}
+.note p,.note li{font-size:16px;line-height:1.45;color:#d5d8e3}.note ul{padding-left:22px}
+.ts{font:14px "SF Mono",Menlo,monospace;color:#ff8a8a}
+.fm{font:14px/1.5 "SF Mono",Menlo,monospace;color:#cfd2dc;background:#232323;border:1px solid #3a3a3a;border-radius:8px;padding:8px 14px;margin-bottom:12px;white-space:pre}
+.cur{display:inline-block;width:9px;height:17px;background:#e6e8f2;vertical-align:-3px}
+.big{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(10,14,31,.0)}
+.poster{position:absolute;inset:0;background:#0a0e1f;background:radial-gradient(700px 450px at 100% 0%,rgba(139,92,246,.35),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(255,59,59,.25),transparent 60%),#0a0e1f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.poster h1{font-size:70px;font-weight:800;letter-spacing:-.03em;color:#fff}
+.poster .a{background:linear-gradient(90deg,#ff4d4d,#a06bff);-webkit-background-clip:text;color:transparent}
+.poster .sub{font-size:26px;color:#d9def5}
+.poster .flow{font-size:20px;color:#9aa2c4;letter-spacing:.04em}
+.poster .logos{display:flex;gap:26px;align-items:center}
+.saved{position:absolute;inset:34px 0 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0d1117}
+.saved .ck{width:92px;height:92px;border-radius:50%;background:#22c58b;display:flex;align-items:center;justify-content:center}
+.saved h2{font-size:34px;color:#fff}.saved .fn{font:17px "SF Mono",Menlo,monospace;color:#c4a3ff}.saved .ss{font-size:17px;color:#9fe8c4}
+</style></head><body>
+<div id="app"></div>
+<script>
+const YT="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z", OB="M19.355 18.538a68.967 68.959 0 0 0 1.858-2.954.81.81 0 0 0-.062-.9c-.516-.685-1.504-2.075-2.042-3.362-.553-1.321-.636-3.375-.64-4.377a1.707 1.707 0 0 0-.358-1.05l-3.198-4.064a3.744 3.744 0 0 1-.076.543c-.106.503-.307 1.004-.536 1.5-.134.29-.29.6-.446.914l-.31.626c-.516 1.068-.997 2.227-1.132 3.59-.124 1.26.046 2.73.815 4.481.128.011.257.025.386.044a6.363 6.363 0 0 1 3.326 1.505c.916.79 1.744 1.922 2.415 3.5zM8.199 22.569c.073.012.146.02.22.02.78.024 2.095.092 3.16.29.87.16 2.593.64 4.01 1.055 1.083.316 2.198-.548 2.355-1.664.114-.814.33-1.735.725-2.58l-.01.005c-.67-1.87-1.522-3.078-2.416-3.849a5.295 5.295 0 0 0-2.778-1.257c-1.54-.216-2.952.19-3.84.45.532 2.218.368 4.829-1.425 7.531zM5.533 9.938c-.023.1-.056.197-.098.29L2.82 16.059a1.602 1.602 0 0 0 .313 1.772l4.116 4.24c2.103-3.101 1.796-6.02.836-8.3-.728-1.73-1.832-3.081-2.55-3.831zM9.32 14.01c.615-.183 1.606-.465 2.745-.534-.683-1.725-.848-3.233-.716-4.577.154-1.552.7-2.847 1.235-3.95.113-.235.223-.454.328-.664.149-.297.288-.577.419-.86.217-.47.379-.885.46-1.27.08-.38.08-.72-.014-1.043-.095-.325-.297-.675-.68-1.06a1.6 1.6 0 0 0-1.475.36l-4.95 4.452a1.602 1.602 0 0 0-.513.952l-.427 2.83c.672.59 2.328 2.316 3.335 4.711.09.21.175.43.253.653z";
+const T=parseFloat((location.hash.match(/t=([\d.]+)/)||[0,0])[1]);
+const cmd1='python3 scripts/link.py --prepare "https://www.youtube.com/watch?v=example" --compact';
+const out1=[
+'{',
+'  <span class="k">"title"</span>: <span class="s">"Example Video: Building Reliable Agent Skills"</span>,',
+'  <span class="k">"channel"</span>: <span class="s">"Demo Channel"</span>,',
+'  <span class="k">"vault_written"</span>: <span class="t">false</span>,',
+'  <span class="k">"transcript_method"</span>: <span class="s">"yt-dlp-subtitles"</span>,',
+'  <span class="k">"transcript_estimated_tokens"</span>: <span class="n">2480</span>,',
+'  <span class="k">"transcript_sha256"</span>: <span class="s">"9f2c…e41b"</span>',
+'}',
+'<span class="d">PREPARED ONLY: no Obsidian note was written or validated.</span>'];
+const cmd2='python3 scripts/link.py --validate "$VAULT/2026-01-15--source--example-video-note.md"';
+const out2='{<span class="k">"valid"</span>: <span class="t">true</span>, <span class="k">"body_chars"</span>: <span class="n">2316</span>}';
+function typed(s,t0,t,cps){const n=Math.max(0,Math.min(s.length,Math.floor((t-t0)*cps)));return s.slice(0,n).replace(/</g,'&lt;')}
+function step(i,cur,labels){return '<div class="steps">'+['Prepare','Synthesize','Validate','Note saved'].map((l,k)=>'<div class="st '+(k<cur?'done':k==cur?'on':'')+'"><b>'+(k<cur?'✓':k+1)+'</b>'+l+'</div>').join('')+'</div>'}
+const LY=`<svg width="22" height="16" viewBox="0 3.5 24 17" style="vertical-align:middle"><polygon points="9.545,8.432 15.818,12 9.545,15.568" fill="#fff"/><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`,LO=`<svg width="16" height="16" viewBox="0 0 24 24" style="vertical-align:middle"><defs><linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4a3ff"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><path fill="url(#og)" d="M19.355 18.538a68.967 68.959 0 0 0 1.858-2.954.81.81 0 0 0-.062-.9c-.516-.685-1.504-2.075-2.042-3.362-.553-1.321-.636-3.375-.64-4.377a1.707 1.707 0 0 0-.358-1.05l-3.198-4.064a3.744 3.744 0 0 1-.076.543c-.106.503-.307 1.004-.536 1.5-.134.29-.29.6-.446.914l-.31.626c-.516 1.068-.997 2.227-1.132 3.59-.124 1.26.046 2.73.815 4.481.128.011.257.025.386.044a6.363 6.363 0 0 1 3.326 1.505c.916.79 1.744 1.922 2.415 3.5zM8.199 22.569c.073.012.146.02.22.02.78.024 2.095.092 3.16.29.87.16 2.593.64 4.01 1.055 1.083.316 2.198-.548 2.355-1.664.114-.814.33-1.735.725-2.58l-.01.005c-.67-1.87-1.522-3.078-2.416-3.849a5.295 5.295 0 0 0-2.778-1.257c-1.54-.216-2.952.19-3.84.45.532 2.218.368 4.829-1.425 7.531zM5.533 9.938c-.023.1-.056.197-.098.29L2.82 16.059a1.602 1.602 0 0 0 .313 1.772l4.116 4.24c2.103-3.101 1.796-6.02.836-8.3-.728-1.73-1.832-3.081-2.55-3.831zM9.32 14.01c.615-.183 1.606-.465 2.745-.534-.683-1.725-.848-3.233-.716-4.577.154-1.552.7-2.847 1.235-3.95.113-.235.223-.454.328-.664.149-.297.288-.577.419-.86.217-.47.379-.885.46-1.27.08-.38.08-.72-.014-1.043-.095-.325-.297-.675-.68-1.06a1.6 1.6 0 0 0-1.475.36l-4.95 4.452a1.602 1.602 0 0 0-.513.952l-.427 2.83c.672.59 2.328 2.316 3.335 4.711.09.21.175.43.253.653z"/></svg>`;
+function term(title,body){return '<div class="win"><div class="tb"><i></i><i></i><i></i><span>'+LY+' → '+LO+' &nbsp;'+title+'</span></div><pre>'+body+'</pre></div>'}
+let h='';
+if(T<1.5){
+ h='<div class="poster"><div class="logos"><svg width="96" height="68" viewBox="0 3 24 18"><polygon points="9.545,8.432 15.818,12 9.545,15.568" fill="#fff"/><path fill="#f00" d="'+YT+'"/></svg><span style="font-size:44px;color:#a06bff">→</span><svg width="72" height="72" viewBox="0 0 24 24"><defs><linearGradient id="o" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4a3ff"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><path fill="url(#o)" d="'+OB+'"/></svg></div><h1>YouTube <span class="a">→</span> Obsidian</h1><div class="sub">Public videos. Validated source notes.</div><div class="flow">PREPARE  ·  READ &amp; SYNTHESIZE  ·  VALIDATE  ·  SAVED</div></div>';
+} else if(T<6.5){
+ const t=T-1.5; let body='<span class="p">$</span> <span class="c">'+typed(cmd1,0.2,t,38)+'</span>'+(t<2.4?'<span class="cur"></span>':'');
+ const lines=Math.max(0,Math.floor((t-2.6)*3.2)); body+='\n'+out1.slice(0,lines).join('\n');
+ h=step(0,0)+term('YouTube to Obsidian — zsh',body);
+} else if(T<11.5){
+ const t=T-6.5; const secs=[
+ ['fm',''],['h1','Example Video: Building Reliable Agent Skills'],
+ ['h2','Executive Summary'],['p','A demo walkthrough on making an agent skill dependable: keep the contract small, separate prepare from write, and verify before reporting success.'],
+ ['h2','Key Insights'],['li','<span class="ts">[00:42]</span> One clear stage per step keeps a skill predictable.'],['li','<span class="ts">[03:15]</span> Read-only preparation keeps source and vault apart.'],
+ ['h2','Practical Applications'],['li','Capture talks as searchable source notes.'],
+ ['h2','Limitations'],['li','Automatic captions can contain errors.'],['h2','Sources'],['li','Example Video — Demo Channel, public YouTube video.']];
+ const n=Math.floor(t*2.9)+1; let b='';
+ secs.slice(0,n).forEach(([k,v])=>{b+=k=='fm'?'<div class="fm">title: "Example Video: Building Reliable Agent Skills"\nsource_kind: youtube   channel: "Demo Channel"\ntranscript_method: yt-dlp-subtitles   processed: true</div>':k=='h1'?'<h1>'+v+'</h1>':k=='h2'?'<h2>'+v+'</h2>':k=='p'?'<p>'+v+'</p>':'<ul><li>'+v+'</li></ul>'});
+ h=step(1,1)+'<div class="win"><div class="tb"><i></i><i></i><i></i><span>'+LO+' &nbsp;Agent writes the note in the vault root</span></div><div class="note" style="top:34px;overflow:hidden;padding-top:14px">'+b+'</div></div>';
+} else if(T<16){
+ const t=T-11.5; let body='<span class="p">$</span> <span class="c">'+typed(cmd2,0.2,t,42)+'</span>'+(t<2.2?'<span class="cur"></span>':'');
+ if(t>2.6) body+='\n'+out2; if(t>3.2) body+='\n<span class="t">✓ structure valid: frontmatter, sections, source URL, processed: true</span>';
+ h=step(2,2)+term('YouTube to Obsidian — zsh',body);
+} else {
+ h=step(3,3)+'<div class="win"><div class="tb"><i></i><i></i><i></i><span>'+LO+' &nbsp;Obsidian vault</span></div><div class="saved"><div class="ck"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 L9.5 18 L20 6"/></svg></div><h2>Note saved</h2><div class="fn">2026-01-15--source--example-video-note.md</div><div class="ss">Validated · processed: true</div></div></div>';
+}
+document.getElementById('app').innerHTML=h;
+</script></body></html>

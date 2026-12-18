@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1600px;background:#0a0e1f;font-family:-apple-system,sans-serif}
+body{padding:56px 80px;background:radial-gradient(1000px 600px at 100% 0%,rgba(139,92,246,.25),transparent 60%),radial-gradient(800px 500px at 0% 100%,rgba(255,59,59,.16),transparent 60%),#0a0e1f}
+.win{border-radius:18px;background:#0d1117;border:1.5px solid rgba(255,255,255,.14);box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden}
+.tb{height:54px;background:#1a1f2b;display:flex;align-items:center;padding:0 20px;gap:10px;border-bottom:1px solid #2a3040;color:#8b93a7;font-size:18px}
+.tb i{width:14px;height:14px;border-radius:50%;background:#ff5f57}.tb i:nth-child(2){background:#febc2e}.tb i:nth-child(3){background:#28c840}
+.tb span{margin-left:auto;margin-right:auto;position:relative;left:-30px}
+pre{font:25px/1.5 "SF Mono",Menlo,monospace;color:#d6dae6;padding:34px 44px 40px;white-space:pre}
+.p{color:#7ee0a8}.c{color:#fff;font-weight:600}.k{color:#c4a3ff}.s{color:#ffb4a8}.n{color:#7cc4ff}.t{color:#7ee0a8}.d{color:#6f7a93}
+</style></head><body><div class="win"><div class="tb"><i></i><i></i><i></i><span style="display:flex;gap:14px;align-items:center"><svg width="31" height="22" viewBox="0 3.5 24 17" style="vertical-align:middle"><polygon points="9.545,8.432 15.818,12 9.545,15.568" fill="#fff"/><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><b style="color:#9aa2c4;font-weight:500">→</b><svg width="24" height="24" viewBox="0 0 24 24" style="vertical-align:middle"><defs><linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4a3ff"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><path fill="url(#og)" d="M19.355 18.538a68.967 68.959 0 0 0 1.858-2.954.81.81 0 0 0-.062-.9c-.516-.685-1.504-2.075-2.042-3.362-.553-1.321-.636-3.375-.64-4.377a1.707 1.707 0 0 0-.358-1.05l-3.198-4.064a3.744 3.744 0 0 1-.076.543c-.106.503-.307 1.004-.536 1.5-.134.29-.29.6-.446.914l-.31.626c-.516 1.068-.997 2.227-1.132 3.59-.124 1.26.046 2.73.815 4.481.128.011.257.025.386.044a6.363 6.363 0 0 1 3.326 1.505c.916.79 1.744 1.922 2.415 3.5zM8.199 22.569c.073.012.146.02.22.02.78.024 2.095.092 3.16.29.87.16 2.593.64 4.01 1.055 1.083.316 2.198-.548 2.355-1.664.114-.814.33-1.735.725-2.58l-.01.005c-.67-1.87-1.522-3.078-2.416-3.849a5.295 5.295 0 0 0-2.778-1.257c-1.54-.216-2.952.19-3.84.45.532 2.218.368 4.829-1.425 7.531zM5.533 9.938c-.023.1-.056.197-.098.29L2.82 16.059a1.602 1.602 0 0 0 .313 1.772l4.116 4.24c2.103-3.101 1.796-6.02.836-8.3-.728-1.73-1.832-3.081-2.55-3.831zM9.32 14.01c.615-.183 1.606-.465 2.745-.534-.683-1.725-.848-3.233-.716-4.577.154-1.552.7-2.847 1.235-3.95.113-.235.223-.454.328-.664.149-.297.288-.577.419-.86.217-.47.379-.885.46-1.27.08-.38.08-.72-.014-1.043-.095-.325-.297-.675-.68-1.06a1.6 1.6 0 0 0-1.475.36l-4.95 4.452a1.602 1.602 0 0 0-.513.952l-.427 2.83c.672.59 2.328 2.316 3.335 4.711.09.21.175.43.253.653z"/></svg><em style="font-style:normal;margin-left:6px">YouTube to Obsidian — zsh</em></span></div>
+<pre><span class="p">$</span> <span class="c">python3 scripts/link.py --prepare "https://www.youtube.com/watch?v=example" --compact</span>
+{
+  <span class="k">"title"</span>: <span class="s">"Example Video: Building Reliable Agent Skills"</span>,
+  <span class="k">"channel"</span>: <span class="s">"Demo Channel"</span>,
+  <span class="k">"duration"</span>: <span class="s">"12:34"</span>,
+  <span class="k">"stage"</span>: <span class="s">"prepared_only"</span>,
+  <span class="k">"vault_written"</span>: <span class="t">false</span>,
+  <span class="k">"source_id"</span>: <span class="s">"example"</span>,
+  <span class="k">"transcript_path"</span>: <span class="s">"/tmp/obsidian-capture-xxxx/example.txt"</span>,
+  <span class="k">"transcript_method"</span>: <span class="s">"yt-dlp-subtitles"</span>,
+  <span class="k">"transcript_estimated_tokens"</span>: <span class="n">2480</span>,
+  <span class="k">"transcript_sha256"</span>: <span class="s">"9f2c…e41b"</span>,
+  <span class="k">"suggested_filename"</span>: <span class="s">"2026-01-15--source--example-video-note.md"</span>
+}
+<span class="d">PREPARED ONLY: no Obsidian note was written or validated.</span>
+
+<span class="p">$</span> <span class="c">python3 scripts/link.py --validate "$VAULT/2026-01-15--source--example-video-note.md"</span>
+{<span class="k">"valid"</span>: <span class="t">true</span>, <span class="k">"path"</span>: <span class="s">"…/2026-01-15--source--example-video-note.md"</span>, <span class="k">"body_chars"</span>: <span class="n">2316</span>}
+<span class="p">$</span> </pre></div></body></html>
