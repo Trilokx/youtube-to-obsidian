@@ -21,7 +21,7 @@
   <a href="docs/assets/README.md">Assets &amp; attribution</a>
 </p>
 
-YouTube talks, tutorials, and interviews hold useful material, but raw transcripts are noisy to search and reuse. YouTube to Obsidian is an agent skill and a small command-line helper that turn a public YouTube URL into a finished, validated **Obsidian source note** in a flat vault. It is built for Obsidian users and agent workflows across Claude, Codex, DSH, and Orca, and it contains no machine-specific paths, credentials, or paid-service dependencies.
+YouTube talks, tutorials, and interviews hold useful material, but raw transcripts are noisy to search and reuse. YouTube to Obsidian is an agent skill and a small command-line helper that turn a public YouTube URL into a finished, validated **Obsidian source note** in a flat vault. It is agent-agnostic: it works with any assistant or coding agent that can follow the skill instructions and run the Python helper, and from the terminal like any small CLI tool. It contains no machine-specific paths, credentials, or paid-service dependencies.
 
 ## Why YouTube to Obsidian
 
@@ -36,7 +36,7 @@ This project keeps preparation separate from writing. The helper only reads publ
 - Writes a manifest and timestamped transcript into a private temporary directory, reporting the method, language, estimated token count, and transcript SHA-256.
 - Guides the agent to search the vault first, update an existing source instead of duplicating it, and synthesize the whole available source rather than a transcript excerpt.
 - Enforces an Obsidian vault contract with a structural validator: complete YAML frontmatter, semantic classification, filename-only wikilinks, required section headings, public source URL, `processed: true`, and root-level naming.
-- Portable across Claude, Codex, DSH, and Orca with only Python's standard library plus public-source tools.
+- Agent-agnostic Markdown skill with a standard-library Python helper.
 - No cookies, browser profiles, logins, paid transcription APIs, or secrets.
 
 ## Demo
@@ -89,13 +89,13 @@ Expected result: `python3 --version` reports a Python 3.11–3.13 release, and `
 
 ### Use as an agent skill
 
-Copy or symlink this repository into the skills directory used by your agent — for example `~/.codex/skills/youtube-to-obsidian`, `~/.claude/skills/youtube-to-obsidian`, or the equivalent Orca/DSH skills location. Then point `OBSIDIAN_CAPTURE_VAULT` at your vault and ask the agent to capture a YouTube link:
+Copy or symlink this repository into the skills directory of your assistant, or point your assistant directly at [SKILL.md](SKILL.md). Then point `OBSIDIAN_CAPTURE_VAULT` at your vault and ask the agent to capture a YouTube link:
 
 ```text
 Use the youtube-to-obsidian skill to save this video to my vault: https://www.youtube.com/watch?v=ubzhh4kMCLo
 ```
 
-The agent follows [SKILL.md](SKILL.md): search the vault, prepare the source, read the full transcript, write the note, and validate it. [`agents/openai.yaml`](agents/openai.yaml) provides optional interface metadata for Codex-style skill loaders.
+The agent follows [SKILL.md](SKILL.md): search the vault, prepare the source, read the full transcript, write the note, and validate it. [`agents/openai.yaml`](agents/openai.yaml) contains optional interface metadata; the workflow itself is defined in `SKILL.md`.
 
 ## How it works
 
@@ -233,7 +233,7 @@ The 14 offline tests cover URL validation, private-host rejection, filename/ID e
 
 ```text
 .github/workflows/test.yml   CI: offline unit tests on Python 3.11–3.13
-agents/openai.yaml           Optional Codex-style skill metadata
+agents/openai.yaml           Optional interface metadata
 scripts/link.py              Prepare transcripts / validate finished notes
 tests/test_link.py           Offline standard-library tests
 docs/assets/                 README visuals, demo media, and attribution log

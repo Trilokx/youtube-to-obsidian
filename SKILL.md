@@ -5,7 +5,7 @@ description: Turn a public YouTube, youtu.be, Shorts, or YouTube Live URL into a
 
 # YouTube to Obsidian
 
-Turn one public YouTube URL into one finished, validated Obsidian source note. The skill works with Claude, Codex, DSH, and Orca agents and uses only Python's standard library plus optional public-source tools. It never writes to the vault during preparation; the agent writes and validates the final note.
+Turn one public YouTube URL into one finished, validated Obsidian source note. The skill is agent-agnostic and works with any assistant or coding agent that can read Markdown instructions and run a Python command, and it uses only Python's standard library plus optional public-source tools. It never writes to the vault during preparation; the agent writes and validates the final note.
 
 Run commands from the skill directory, or replace `scripts/link.py` with the full path to the bundled helper. `--prepare` only reads public source data and writes private temporary files. `--validate` only checks an existing note.
 
